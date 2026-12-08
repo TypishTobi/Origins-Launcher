@@ -1,0 +1,37 @@
+name: Mod-Paket signieren
+
+on:
+  push:
+    branches: [main]
+    paths: [pack/pack.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sign-pack
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prüfen und signieren
+        env:
+          PACK_SIGNING_KEY: ${{ secrets.PACK_SIGNING_KEY }}
+          BEFORE: ${{ github.event.before }}
+        run: python3 .github/scripts/sign_pack.py
+      - name: Signatur committen
+        run: |
+          if git diff --quiet -- pack/pack.json.sig; then
+            echo "Signatur unverändert (Paket war schon gültig signiert)"
+            exit 0
+          fi
+          rev=$(python3 -c 'import json; print(json.load(open("pack/pack.json"))["revision"])')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add pack/pack.json.sig
+          git commit -m "Signatur für Mod-Paket Revision $rev"
+          git push
