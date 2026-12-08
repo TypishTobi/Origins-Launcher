@@ -5,10 +5,10 @@ Fabric, Java und genau die Mods, die auf dem Server erlaubt sind – und verbind
 
 ## ⬇️ Download
 
-**[MinecraftOrigins.exe herunterladen](https://github.com/TypishTobi/Origins-Launcher/releases/latest/download/MinecraftOrigins.exe)**
+**[MinecraftOrigins.exe herunterladen](https://github.com/TypishTobi/Origins-Launcher/raw/main/MinecraftOrigins.exe)**
 (Windows 10/11, 64 Bit, ca. 40 MB)
 
-Alle Versionen: [Releases](https://github.com/TypishTobi/Origins-Launcher/releases)
+Version 1.0.0 · Minecraft 1.21.10 · Fabric Loader 0.19.5 · Anticheat-Client 1.16.0
 
 ## So geht's
 
@@ -27,12 +27,13 @@ hinzufügen – der Server lässt nur das geprüfte Paket herein.
 
 ## Prüfsumme
 
-Wer sichergehen will, dass die Datei unverändert ist, vergleicht den SHA-256-Wert mit dem beim jeweiligen
-[Release](https://github.com/TypishTobi/Origins-Launcher/releases). In PowerShell:
+Wer sichergehen will, dass die Datei unverändert ist, vergleicht den SHA-256-Wert. In PowerShell:
 
 ```
 Get-FileHash .\MinecraftOrigins.exe -Algorithm SHA256
 ```
+
+Version 1.0.0: `025b5412f0c3d70938d535415f5fcfd07558460c955d86607890d6522138ede3`
 
 ## Gut zu wissen
 
