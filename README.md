@@ -35,6 +35,15 @@ Get-FileHash .\MinecraftOrigins.exe -Algorithm SHA256
 
 Version 1.0.0: `025b5412f0c3d70938d535415f5fcfd07558460c955d86607890d6522138ede3`
 
+## Updates
+
+- **Mod-Paket** (Mods, Neuigkeiten, Server): kommt automatisch. Der Launcher holt beim Start und alle 30 Minuten das
+  signierte Paket aus [`pack/`](pack/) und nimmt es nur mit gültiger Signatur an. Neue Mods lädt er beim nächsten
+  Spielen selbst herunter und prüft jede Datei per Prüfsumme.
+- **Launcher selbst:** Gibt es eine neue Version, zeigt der Launcher rechts oben „Neuer Launcher verfügbar“ mit
+  Download-Knopf. Neue `.exe` laden, starten, die alte löschen – Einstellungen und Konten bleiben erhalten.
+  (Ab Version 1.1.0; Version 1.0.0 bitte einmal von Hand ersetzen.)
+
 ## Gut zu wissen
 
 - **Daten:** Spiel, Mods und Einstellungen liegen in `%APPDATA%\.origins-launcher`. Anmeldedaten bleiben auf deinem
@@ -48,6 +57,6 @@ Version 1.0.0: `025b5412f0c3d70938d535415f5fcfd07558460c955d86607890d6522138ede3
 
 ## Credits
 
-- **McOrigins** von Mave – Weitergabe im Launcher mit Erlaubnis des Autors.
+- **McOrigins** von Mave – Weitergabe im Launcher (und in `pack/mods/` für automatische Updates) mit Erlaubnis des Autors.
 - Minecraft ist eine Marke von Mojang Studios / Microsoft. Dieser Launcher ist kein offizielles Produkt von Mojang
   oder Microsoft.
