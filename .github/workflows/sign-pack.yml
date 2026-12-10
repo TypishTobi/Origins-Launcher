@@ -14,6 +14,12 @@ concurrency: sign-pack
 jobs:
   sign:
     runs-on: ubuntu-latest
+    # Freigabe vor dem Signieren: Unter Settings → Environments → "pack-signing" dich als "Required reviewer"
+    # eintragen und das Secret PACK_SIGNING_KEY dort als Environment-Secret anlegen (das Repository-Secret danach
+    # löschen). Dann wartet jeder Signier-Lauf auf deinen Klick, bevor er den Schlüssel bekommt – auch wenn jemand
+    # mit Schreibrechten ein manipuliertes pack.json pusht.
+    environment: pack-signing
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
